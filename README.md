@@ -1,4 +1,5 @@
 # ecdsa-sig-formatter
+日本語のREADMEはこちらです: [README.ja.md](README.ja.md)
 
 [![Build Status](https://travis-ci.org/Brightspace/node-ecdsa-sig-formatter.svg?branch=master)](https://travis-ci.org/Brightspace/node-ecdsa-sig-formatter) [![Coverage Status](https://coveralls.io/repos/Brightspace/node-ecdsa-sig-formatter/badge.svg)](https://coveralls.io/r/Brightspace/node-ecdsa-sig-formatter)
 
@@ -63,3 +64,6 @@ This repository is configured with [EditorConfig][EditorConfig] and
 
 [EditorConfig]: http://editorconfig.org/
 [ESLint]: http://eslint.org
+
+## License
+This project is licensed under the [MIT License](LICENSE).
