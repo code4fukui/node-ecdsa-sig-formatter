@@ -1,60 +1,78 @@
 # ecdsa-sig-formatter
 
-[![Build Status](https://travis-ci.org/Brightspace/node-ecdsa-sig-formatter.svg?branch=master)](https://travis-ci.org/Brightspace/node-ecdsa-sig-formatter) [![Coverage Status](https://coveralls.io/repos/Brightspace/node-ecdsa-sig-formatter/badge.svg)](https://coveralls.io/r/Brightspace/node-ecdsa-sig-formatter)
+> 日本語のREADMEはこちらです: [README.ja.md](README.ja.md)
 
-Translate between JOSE and ASN.1/DER encodings for ECDSA signatures
+[
+![Build Status](https://travis-ci.org/Brightspace/node-ecdsa-sig-formatter.svg?branch=master)
+](https://travis-ci.org/Brightspace/node-ecdsa-sig-formatter) [
+![Coverage Status](https://coveralls.io/repos/Brightspace/node-ecdsa-sig-formatter/badge.svg)
+](https://coveralls.io/r/Brightspace/node-ecdsa-sig-formatter)
+
+A small Node.js module to translate ECDSA signatures between the ASN.1/DER format and the JOSE (concatenated R & S) format.
+
+This is useful when working with different cryptographic libraries. For example, Node's native `crypto` module and OpenSSL produce DER-encoded signatures, while the Web Crypto API and many JWT libraries (JWS) use the concatenated R & S format.
 
 ## Install
+
 ```sh
 npm install ecdsa-sig-formatter --save
 ```
 
 ## Usage
+
+This package is an ES module.
+
 ```js
-var format = require('ecdsa-sig-formatter');
+import format from 'ecdsa-sig-formatter';
 
-var derSignature = '..'; // asn.1/DER encoded ecdsa signature
+// An ASN.1/DER encoded signature (e.g., from OpenSSL)
+const derSignature = 'MEUCIQD0nDQE4uBS6JuklnyACfPQRB/LMEh5Stq6sAfp38k6ewIgHvhX59iuruBiFpVkg3dQKJ3+Wk29lJmXfxp6ciRdj+Q=';
 
-var joseSignature = format.derToJose(derSignature);
+// Convert to JOSE format (concatenated R & S)
+const joseSignature = format.derToJose(derSignature, 'ES256');
 
+console.log('JOSE Signature:', joseSignature);
+// => JOSE Signature: PNScNATi4FLom6SWfIAJ89BEH8swSHlK2rqwB-nf...
+
+// Convert back to DER format
+const derBuffer = format.joseToDer(joseSignature, 'ES256');
+
+console.log('DER Signature:', derBuffer.toString('base64'));
+// => DER Signature: MEUCIQD0nDQE4uBS6JuklnyACfPQRB/LMEh5Stq6sAfp38k6ewIgHvhX59iuruBiFpVkg3dQKJ3+Wk29lJmXfxp6ciRdj+Q=
 ```
 
-### API
+## API
 
----
+### `format.derToJose(signature, alg)`
 
-#### `.derToJose(Buffer|String signature, String alg)` -> `String`
+Converts an ASN.1/DER encoded signature to a JOSE-style (concatenated R & S) signature.
 
-Convert the ASN.1/DER encoded signature to a JOSE-style concatenated signature.
-Returns a _base64 url_ encoded `String`.
+-   **`signature`** `<Buffer> | <string>` The ASN.1/DER encoded signature. If a string is provided, it must be base64 encoded.
+-   **`alg`** `<string>` The algorithm. Must be one of `ES256`, `ES384`, or `ES512`.
+-   **Returns** `<string>` The JOSE signature, encoded as a base64url string.
 
-* If _signature_ is a `String`, it should be _base64_ encoded
-* _alg_ must be one of _ES256_, _ES384_ or _ES512_
+### `format.joseToDer(signature, alg)`
 
----
+Converts a JOSE-style (concatenated R & S) signature to an ASN.1/DER encoded signature.
 
-#### `.joseToDer(Buffer|String signature, String alg)` -> `Buffer`
-
-Convert the JOSE-style concatenated signature to an ASN.1/DER encoded
-signature. Returns a `Buffer`
-
-* If _signature_ is a `String`, it should be _base64 url_ encoded
-* _alg_ must be one of _ES256_, _ES384_ or _ES512_
+-   **`signature`** `<Buffer> | <string>` The JOSE signature. If a string is provided, it must be base64url encoded.
+-   **`alg`** `<string>` The algorithm. Must be one of `ES256`, `ES384`, or `ES512`.
+-   **Returns** `<Buffer>` The ASN.1/DER encoded signature.
 
 ## Contributing
 
-1. **Fork** the repository. Committing directly against this repository is
-   highly discouraged.
+1.  **Fork** the repository. Committing directly against this repository is
+    highly discouraged.
 
-2. Make your modifications in a branch, updating and writing new unit tests
-   as necessary in the `spec` directory.
+2.  Make your modifications in a branch, updating and writing new unit tests
+    as necessary in the `spec` directory.
 
-3. Ensure that all tests pass with `npm test`
+3.  Ensure that all tests pass with `npm test`
 
-4. `rebase` your changes against master. *Do not merge*.
+4.  `rebase` your changes against master. *Do not merge*.
 
-5. Submit a pull request to this repository. Wait for tests to run and someone
-   to chime in.
+5.  Submit a pull request to this repository. Wait for tests to run and someone
+    to chime in.
 
 ### Code Style
 
